@@ -157,12 +157,30 @@ def instantiate_encoder(config: ml_collections.ConfigDict):
     dtype = get_dtype(config.dtype)
     seed = config.seed + jax.process_index()
     base_rngs = nnx.Rngs(seed, gaussian=seed)
-    encoder = ENCODER_REGISTRY[encoder_class](
-        config.encoder, dtype, encoded_pixels=config.data.latent_dataset, rngs=base_rngs
-    )
-
     pretrained_path = config.encoder.get('pretrained_path', None)
-    if pretrained_path is not None:
+    if encoder_class == 'StabilityVAE' and pretrained_path is not None:
+        expected_sha256 = config.encoder.get('pretrained_sha256', None)
+        if expected_sha256 is None:
+            raise ValueError(
+                "StabilityVAE pretrained_sha256 is required with pretrained_path"
+            )
+        logging.info(f"Loading verified pretrained encoder from {pretrained_path}")
+        encoder = sd_vae.StabilityVAE.from_pretrained(
+            pretrained_path,
+            expected_sha256=expected_sha256,
+            config=config.encoder,
+            dtype=dtype,
+            encoded_pixels=config.data.latent_dataset,
+            rngs=base_rngs,
+        )
+    else:
+        encoder = ENCODER_REGISTRY[encoder_class](
+            config.encoder,
+            dtype,
+            encoded_pixels=config.data.latent_dataset,
+            rngs=base_rngs,
+        )
+    if pretrained_path is not None and encoder_class != 'StabilityVAE':
         logging.info(f"Loading pretrained encoder from {pretrained_path}")
         encoder.load_pretrained(pretrained_path)
     return encoder

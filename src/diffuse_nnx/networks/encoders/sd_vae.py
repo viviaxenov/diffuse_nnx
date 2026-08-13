@@ -4,9 +4,8 @@
 # built-in libs
 import math
 from functools import partial
-import os
-from pathlib import Path
 import pickle
+from collections.abc import Mapping
 from typing import Any, Tuple
 
 # external libs
@@ -20,7 +19,7 @@ import numpy as np
 from transformers import PretrainedConfig
 
 # deps
-from diffuse_nnx.networks.encoders import utils
+from diffuse_nnx.assets import verified_local_file
 
 VAE_PRECISION = None
 
@@ -29,47 +28,88 @@ class StabilityVAE(nnx.Module):
 
     def __init__(
         self,
-        config: ml_collections.ConfigDict,
+        config: ml_collections.ConfigDict | Mapping | None = None,
         dtype: jnp.dtype = jnp.float32,
-        pretrained_path: str = 'vae_trial1.pkl',
-        encoded_pixels: bool = True,
-        rngs: nnx.Rngs = nnx.Rngs(0, gaussian=0),
+        encoded_pixels: bool = False,
+        *,
+        rngs: nnx.Rngs | None = None,
+        params: Mapping | None = None,
     ):
-        self.pretrained_path = pretrained_path
+        """Construct a VAE without performing implicit I/O or downloads.
+
+        Inputs are NHWC tensors in model-space ``[-1, 1]``; :meth:`decode`
+        returns NHWC ``uint8`` pixels.
+        Use :meth:`from_pretrained` to restore a trusted historical checkpoint.
+        """
+
+        if rngs is None:
+            rngs = nnx.Rngs(0, gaussian=1)
+        config_values = {} if config is None else dict(config)
+        vae_config = VAEConfig(**config_values)
+        self.config = vae_config
         self.encoded_pixels = encoded_pixels
-
-        # below is the practice for converting from Linen to NNX
-        # this initialize calls Linen.Module in the backend, so will take a while
         vae = nnx.bridge.ToNNX(
-            AutoencoderKLModule(VAEConfig(**config), dtype)
-        ).lazy_init(jnp.zeros((4, 256, 256, 3)), encoded_pixels=False, rngs=rngs)  # <-- dummy init input + rngs
-        vae_params = self.initialize()
-        graphdef, state = nnx.split(vae)
-        state.replace_by_pure_dict(vae_params)
-        self.vae = nnx.merge(graphdef, vae_params)
+            AutoencoderKLModule(vae_config, dtype)
+        ).lazy_init(
+            jnp.zeros(
+                (1, vae_config.sample_size, vae_config.sample_size, vae_config.in_channels)
+            ),
+            encoded_pixels=False,
+            rngs=rngs,
+        )
+        if params is not None:
+            if not isinstance(params, Mapping):
+                raise TypeError("VAE params must be a mapping")
+            graphdef, state = nnx.split(vae)
+            try:
+                nnx.replace_by_pure_dict(state, dict(params))
+            except Exception as error:
+                raise ValueError(
+                    "VAE checkpoint parameters are incompatible with the configured architecture"
+                ) from error
+            vae = nnx.merge(graphdef, state)
+        self.vae = vae
         self.rngs = rngs
-        # vae = AutoencoderKLModule(VAEConfig(**config), dtype)
-        # vae_params = self.initialize()
-        # self.vae = vae.bind({'params': vae_params}, rngs={'gaussian': rngs.gaussian()})
-    
-    def initialize(self):
-        ckpt_path = os.path.join(Path(__file__).parent, self.pretrained_path)
-        if not os.path.exists(ckpt_path):
-            utils.download_blob('will-data', 'stats/vae_trial1.pkl', ckpt_path)
-            
-        with open(ckpt_path, 'rb') as f:
-            params = pickle.load(f)
-        return params
 
-    @nnx.jit
-    def encode(self, x, sample_posterior=True, deterministic=True):
+    @classmethod
+    def from_pretrained(
+        cls,
+        checkpoint_path,
+        *,
+        expected_sha256: str,
+        config: ml_collections.ConfigDict | Mapping | None = None,
+        dtype: jnp.dtype = jnp.float32,
+        encoded_pixels: bool = False,
+        rngs: nnx.Rngs | None = None,
+    ):
+        """Restore a trusted historical parameter pickle from a local file."""
+
+        checkpoint_path = verified_local_file(
+            checkpoint_path,
+            expected_sha256=expected_sha256,
+            description="StabilityVAE checkpoint",
+        )
+        with checkpoint_path.open("rb") as stream:
+            params = pickle.load(stream)
+        if not isinstance(params, Mapping):
+            raise ValueError("StabilityVAE checkpoint must contain a parameter mapping")
+        return cls(
+            config,
+            dtype=dtype,
+            encoded_pixels=encoded_pixels,
+            rngs=rngs,
+            params=params,
+        )
+
+    @partial(nnx.jit, static_argnames=("sample_posterior", "deterministic"))
+    def encode(self, x, sample_posterior=True, deterministic=True, rngs=None):
         # Note: deterministic here is controlling dropout behavior, not sampling behavior
         return self.vae(
             x, sample_posterior, deterministic, self.encoded_pixels,
-            method='encode', rngs=self.rngs
+            method='encode', rngs=self.rngs if rngs is None else rngs
         )
 
-    @nnx.jit
+    @partial(nnx.jit, static_argnames=("deterministic",))
     def decode(self, z, deterministic=True):
         # Note: deterministic here is controlling dropout behavior, not sampling behavior
         z = jax.lax.stop_gradient(z)
@@ -612,7 +652,10 @@ class AutoencoderKLModule(nn.Module):
         if encoded_pixels:
             # pixel values already encoded
             mean, std = jnp.split(pixel_values.astype(jnp.float32), 2, axis=-1)
-            z = mean + jax.random.normal(self.make_rng("gaussian"), mean.shape) * std
+            if sample_posterior:
+                z = mean + jax.random.normal(self.make_rng("gaussian"), mean.shape) * std
+            else:
+                z = mean
         else:
             hidden_states = self.encoder(pixel_values, deterministic=deterministic)
             moments = self.quant_conv(hidden_states)
