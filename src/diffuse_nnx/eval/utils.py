@@ -156,7 +156,19 @@ def get_detector(config: ml_collections.ConfigDict):
     """
     if config.eval.detector == 'inception':
         logging.info('Loading InceptionV3 model for FID calculation...')
-        detector = inception.InceptionV3(pretrained=True)
+        weights_path = config.eval.get('inception_weights_path', None)
+        if not weights_path:
+            raise ValueError(
+                "config.eval.inception_weights_path is required for pretrained FID"
+            )
+        detector = inception.InceptionV3(
+            pretrained=True,
+            weights_path=weights_path,
+            expected_sha256=config.eval.get(
+                'inception_weights_sha256',
+                inception.INCEPTION_FID_WEIGHTS_SHA256,
+            ),
+        )
 
         def inception_forward(
             renormalize_data: bool = False,

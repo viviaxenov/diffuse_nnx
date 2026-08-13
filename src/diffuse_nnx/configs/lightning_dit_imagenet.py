@@ -136,6 +136,7 @@ def get_config(options='imagenet_64-B_2'):
     config.eval.on_load               = False
     config.eval.seed                  = 42
     config.eval.detector              = 'inception'
+    config.eval.inception_weights_path = ''
     config.eval.batch_size            = 1
     config.eval.inception_batch_size  = 1
     config.eval.save_samples_path     = ''

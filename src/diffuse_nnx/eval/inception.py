@@ -1,11 +1,10 @@
 """File containing Inception V3 model definition."""
 
 # built-in libs
-import os
 import functools
-from pathlib import Path
 import pickle
 from typing import Callable, Iterable, Optional, Tuple, Union, Any
+from collections.abc import Mapping
 
 # external libs
 import jax
@@ -17,7 +16,12 @@ from flax.linen.module import merge_param
 import flax.linen as nn
 
 # deps
+from diffuse_nnx.assets import verified_local_file
 from diffuse_nnx.eval._mapping import get
+
+INCEPTION_FID_WEIGHTS_SHA256 = (
+    "4e030efa5bccac3222d975f658d1884f9e00fab24f2812082884539220b90d77"
+)
 
 PRNGKey = Any
 Array = Any
@@ -45,11 +49,24 @@ class InceptionV3(nn.Module):
     transform_input: bool=False
     aux_logits: bool=False
     dtype: str='float32'
+    weights_path: str | None=None
+    expected_sha256: str=INCEPTION_FID_WEIGHTS_SHA256
 
     def setup(self):
         if self.pretrained:
-            param_path = os.path.join(Path(__file__).parent, 'inception_v3_weights_fid.pickle')
-            self.params_dict = pickle.load(open(param_path, 'rb'))
+            if self.weights_path is None:
+                raise ValueError(
+                    "pretrained InceptionV3 requires an explicit weights_path"
+                )
+            param_path = verified_local_file(
+                self.weights_path,
+                expected_sha256=self.expected_sha256,
+                description="Inception FID weights",
+            )
+            with param_path.open('rb') as stream:
+                self.params_dict = pickle.load(stream)
+            if not isinstance(self.params_dict, Mapping):
+                raise ValueError("Inception FID weights must contain a parameter dictionary")
             self.num_classes_ = 1000
         else:
             self.params_dict = None
