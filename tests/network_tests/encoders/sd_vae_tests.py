@@ -59,6 +59,18 @@ def test_checkpoint_checksum_is_verified_before_unpickling(tmp_path):
         )
 
 
+def test_checkpoint_structure_must_match_config(tmp_path):
+    checkpoint = tmp_path / "wrong-params.pkl"
+    checkpoint.write_bytes(pickle.dumps({}))
+
+    with pytest.raises(ValueError, match="incompatible"):
+        StabilityVAE.from_pretrained(
+            checkpoint,
+            expected_sha256=_digest(checkpoint),
+            config=TINY_CONFIG,
+        )
+
+
 def test_encoded_moments_support_deterministic_and_explicit_random_sampling():
     encoder = StabilityVAE(
         TINY_CONFIG,

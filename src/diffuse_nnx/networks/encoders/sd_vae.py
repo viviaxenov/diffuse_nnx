@@ -61,6 +61,14 @@ class StabilityVAE(nnx.Module):
             if not isinstance(params, Mapping):
                 raise TypeError("VAE params must be a mapping")
             graphdef, state = nnx.split(vae)
+            expected_keys = set(state.keys())
+            actual_keys = set(params.keys())
+            if actual_keys != expected_keys:
+                raise ValueError(
+                    "VAE checkpoint parameters are incompatible with the configured "
+                    f"architecture: expected top-level keys {sorted(expected_keys)}, "
+                    f"got {sorted(actual_keys)}"
+                )
             try:
                 nnx.replace_by_pure_dict(state, dict(params))
             except Exception as error:
