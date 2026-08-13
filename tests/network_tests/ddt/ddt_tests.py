@@ -12,7 +12,7 @@ import numpy as np
 import torch
 
 # deps
-from networks.transformers import lightning_ddt_nnx, port_torch_to_nnx as port
+from diffuse_nnx.networks.transformers import lightning_ddt_nnx, port_torch_to_nnx as port
 from tests.network_tests.ddt.ddt_torch import DiTwDDTHead
 
 

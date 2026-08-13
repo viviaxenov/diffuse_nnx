@@ -14,7 +14,7 @@ import numpy as np
 import torch
 
 # deps
-from networks.decoders.vit import GeneralDecoder as FlaxGeneralDecoder, ViTMAEConfig
+from diffuse_nnx.networks.decoders.vit import GeneralDecoder as FlaxGeneralDecoder, ViTMAEConfig
 from tests.network_tests.decoders.vit_torch import GeneralDecoder as TorchGeneralDecoder
 
 

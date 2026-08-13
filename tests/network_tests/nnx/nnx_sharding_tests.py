@@ -18,10 +18,10 @@ import numpy as np
 import optax
 
 # deps
-from configs import dit_imagenet
-from networks.transformers import dit_nnx
-from utils.sharding_utils import create_device_mesh, flatten_state, infer_sharding
-from utils import initialize as init_utils
+from diffuse_nnx.configs import dit_imagenet
+from diffuse_nnx.networks.transformers import dit_nnx
+from diffuse_nnx.utils.sharding_utils import create_device_mesh, flatten_state, infer_sharding
+from diffuse_nnx.utils import initialize as init_utils
 
 
 @dataclasses.dataclass(unsafe_hash=True)

@@ -11,8 +11,8 @@ import ml_collections
 from tqdm import tqdm
 
 # deps
-from data import utils
-from data import wds_imagenet_dataset as wds
+from diffuse_nnx.data import utils
+from diffuse_nnx.data import wds_imagenet_dataset as wds
 
 
 class TestWDS(unittest.TestCase):

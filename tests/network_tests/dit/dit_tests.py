@@ -12,7 +12,7 @@ import numpy as np
 import torch
 
 # deps
-from networks.transformers import dit_nnx, port_nnx_to_torch as port
+from diffuse_nnx.networks.transformers import dit_nnx, port_nnx_to_torch as port
 from tests.network_tests.dit.dit_torch import DiT_B_2
 
 

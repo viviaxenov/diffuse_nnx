@@ -15,8 +15,8 @@ import orbax.checkpoint as ocp
 
 # deps
 from tests.network_tests.ddt.ddt_torch import DiTwDDTHead
-from networks.transformers import lightning_ddt_nnx
-from networks.transformers import dit_nnx, port_torch_to_nnx as port
+from diffuse_nnx.networks.transformers import lightning_ddt_nnx
+from diffuse_nnx.networks.transformers import dit_nnx, port_torch_to_nnx as port
 
 
 if __name__ == "__main__":

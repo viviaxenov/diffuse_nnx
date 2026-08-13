@@ -27,7 +27,7 @@ from transformers.activations import ACT2FN
 from transformers.modeling_outputs import BaseModelOutput
 from transformers.utils import ModelOutput
 
-from networks.decoders.utils import ViTMAEConfig
+from diffuse_nnx.networks.decoders.utils import ViTMAEConfig
 
 
 

@@ -12,7 +12,7 @@ import torch
 from transformers import Dinov2WithRegistersModel
 
 # deps
-from networks.encoders.dino_w_register import DinoWithRegisters, Dinov2WithRegistersConfig
+from diffuse_nnx.networks.encoders.dino_w_register import DinoWithRegisters, Dinov2WithRegistersConfig
 
 
 class TestDinoWithRegistersEncoder(unittest.TestCase):

@@ -21,7 +21,7 @@ from orbax.checkpoint._src.handlers import base_pytree_checkpoint_handler as bas
 import torch
 
 # deps
-from networks.decoders.vit import GeneralDecoder, ViTMAEConfig
+from diffuse_nnx.networks.decoders.vit import GeneralDecoder, ViTMAEConfig
 
 
 Array = jnp.ndarray

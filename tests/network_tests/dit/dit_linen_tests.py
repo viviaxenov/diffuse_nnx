@@ -9,8 +9,8 @@ import numpy as np
 import jax
 import jax.numpy as jnp
 from jax import random, jit
-from networks.transformers.dit import DiT as DiT_jax
-from networks.transformers.utils import get_2d_sincos_pos_embed, to_2tuple
+from diffuse_nnx.networks.transformers.dit import DiT as DiT_jax
+from diffuse_nnx.networks.transformers.utils import get_2d_sincos_pos_embed, to_2tuple
 from .dit_torch import DiT as DiT
 
 key = random.PRNGKey(0)

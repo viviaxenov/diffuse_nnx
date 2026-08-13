@@ -9,7 +9,7 @@ import jax
 import jax.numpy as jnp
 
 # deps
-from utils import ema as ema_lib
+from diffuse_nnx.utils import ema as ema_lib
 
 
 class TestEMA(unittest.TestCase):

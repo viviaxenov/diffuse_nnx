@@ -12,9 +12,9 @@ import numpy as np
 import PIL
 
 # deps
-from configs import dit_imagenet
-from networks.encoders.sd_vae import StabilityVAE
-from utils import initialize as init_utils
+from diffuse_nnx.configs import dit_imagenet
+from diffuse_nnx.networks.encoders.sd_vae import StabilityVAE
+from diffuse_nnx.utils import initialize as init_utils
 
 
 if __name__ == "__main__":

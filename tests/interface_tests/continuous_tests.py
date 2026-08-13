@@ -11,7 +11,7 @@ import jax
 import jax.numpy as jnp
 
 # deps
-from interfaces.continuous import SiTInterface, EDMInterface, TrainingTimeDistType, MeanFlowInterface
+from diffuse_nnx.interfaces.continuous import SiTInterface, EDMInterface, TrainingTimeDistType, MeanFlowInterface
 
 class DummyMlp1(nn.Module):
     in_dim: int

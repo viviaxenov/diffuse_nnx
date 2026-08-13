@@ -9,9 +9,9 @@ import jax.numpy as jnp
 import ml_collections
 
 # deps
-from data import utils
-from data import local_imagenet_dataset as lds
-from data import wds_imagenet_dataset as wds
+from diffuse_nnx.data import utils
+from diffuse_nnx.data import local_imagenet_dataset as lds
+from diffuse_nnx.data import wds_imagenet_dataset as wds
 
 
 class TestWDS(unittest.TestCase):

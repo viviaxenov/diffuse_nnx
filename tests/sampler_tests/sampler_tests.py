@@ -11,8 +11,8 @@ import jax
 import jax.numpy as jnp
 
 # deps
-from interfaces.continuous import SiTInterface, TrainingTimeDistType
-from samplers.samplers import EulerSampler, HeunSampler, SamplingTimeDistType
+from diffuse_nnx.interfaces.continuous import SiTInterface, TrainingTimeDistType
+from diffuse_nnx.samplers.samplers import EulerSampler, HeunSampler, SamplingTimeDistType
 
 class DummyMlp(nn.Module):
     in_dim: int

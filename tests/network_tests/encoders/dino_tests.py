@@ -16,10 +16,10 @@ from transformers import AutoModel, AutoImageProcessor, FlaxDinov2Model
 import torch
 
 # deps
-from configs import dit_imagenet
-from data import local_imagenet_dataset
-from networks.encoders.dino import DINO
-from utils import initialize as init_utils
+from diffuse_nnx.configs import dit_imagenet
+from diffuse_nnx.data import local_imagenet_dataset
+from diffuse_nnx.networks.encoders.dino import DINO
+from diffuse_nnx.utils import initialize as init_utils
 
 
 def indexing(tree, key, value):
