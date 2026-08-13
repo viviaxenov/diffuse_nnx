@@ -6,12 +6,8 @@ from pathlib import Path
 
 # external libs
 from absl import app, flags, logging
-from clu import platform
 import jax
 from ml_collections import config_flags
-
-# deps
-from diffuse_nnx.utils import logging_utils, gcloud_utils
 
 FLAGS = flags.FLAGS
 
@@ -28,6 +24,8 @@ config_flags.DEFINE_config_file(
 
 def create_experiment_dir(bucket, prefix, workdir):
     """Create a new experiment directory in Google Cloud Storage."""
+    from diffuse_nnx.utils import gcloud_utils
+
     num_files = gcloud_utils.count_directories(bucket, prefix)
     workdir = f"gs://{bucket}/{prefix}/{num_files:03d}_{workdir}"
     return workdir
@@ -52,11 +50,24 @@ def get_trainers(trainer):
 def main(argv):
     """The main entry point."""
 
+    try:
+        from clu import platform
+        from diffuse_nnx.utils import logging_utils
+    except ModuleNotFoundError as error:
+        raise SystemExit(
+            "The diffuse-nnx training command requires optional dependencies. "
+            "Install them with: pip install 'diffuse-nnx[training]'"
+        ) from error
+
+    logging_utils.set_time_logging(logging)
+
     bucket = FLAGS.bucket
     prefix = FLAGS.prefix
     workdir = FLAGS.workdir
 
     if bucket:
+        from diffuse_nnx.utils import gcloud_utils
+
         if gcloud_utils.directory_exists(bucket, prefix, workdir):
             index = gcloud_utils.get_directory_index(bucket, prefix, workdir)
             workdir = f"gs://{bucket}/{prefix}/{index:03d}_{workdir}"
@@ -105,7 +116,6 @@ def run():
     # jax.distributed.initialize()  # <-- required for orbax.checkpoint_manager (for some reason)
     if not (jax.process_index() == 0):  # not first process
         logging.set_verbosity(logging.ERROR)  # disable info/warning
-    logging_utils.set_time_logging(logging)
     flags.mark_flags_as_required(['config', 'workdir'])
     app.run(main)
 
