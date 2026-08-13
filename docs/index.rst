@@ -27,7 +27,10 @@ A comprehensive JAX/NNX library for diffusion and flow matching generative algor
    :caption: Core Modules
 
    interfaces/index
+   networks/index
    samplers/index
+   eval/index
+   trainers/index
 
 .. toctree::
    :maxdepth: 1
@@ -65,8 +68,6 @@ We also provide a comprehensive tutorial for our sharding strategy implementatio
 
 .. toctree::
    :maxdepth: 1
-
-   utils/fsdp_in_jax_nnx
 
 Performance Benchmarks
 -----------------------
@@ -121,7 +122,7 @@ Performance Benchmarks
      - -
      - 1.65
 
-*We are actively investigating this performance misalignment.
+* We are actively investigating this performance misalignment.
 
 Citation
 --------

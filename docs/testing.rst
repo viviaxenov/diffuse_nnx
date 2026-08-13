@@ -77,7 +77,7 @@ Example Test Structure
    import unittest
    import jax
    import jax.numpy as jnp
-   from interfaces.continuous import SiT
+   from diffuse_nnx.interfaces.continuous import SiT
    
    class TestSiT(unittest.TestCase):
        def setUp(self):
@@ -227,7 +227,7 @@ The project uses GitHub Actions for continuous integration:
            with:
              python-version: 3.11
          - name: Install dependencies
-           run: pip install -r requirements.txt
+           run: pip install -e '.[test]'
          - name: Run tests
            run: python tests/runner.py
 

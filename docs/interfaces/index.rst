@@ -58,9 +58,9 @@ Thanks to our unified Interface & Sampler API, you can use any interface with an
 
    import jax
    import jax.numpy as jnp
-   from networks.transformers.dit_nnx import DiT
-   from interfaces.continuous import SiTInterface
-   from samplers.samplers import HeunSampler
+   from diffuse_nnx.networks.transformers.dit_nnx import DiT
+   from diffuse_nnx.interfaces.continuous import SiTInterface
+   from diffuse_nnx.samplers.samplers import HeunSampler
    
    # Create DiT network
    network = DiT(
@@ -90,7 +90,7 @@ REPA Usage
 
 .. code-block:: python
 
-   from interfaces.repa import DiT_REPA
+   from diffuse_nnx.interfaces.repa import DiT_REPA
    
    # Create REPA wrapper
    repa_interface = DiT_REPA(
@@ -102,7 +102,7 @@ REPA Usage
    )
    
    # Use with stochastic sampler
-   from samplers.samplers import EulerMaruyamaSampler
+   from diffuse_nnx.samplers.samplers import EulerMaruyamaSampler
    sampler = EulerMaruyamaSampler(num_steps=250)
    samples = sampler.sample(repa_interface, params, key, batch_size=4)
 
@@ -116,8 +116,8 @@ You can implement custom diffusion algorithms by extending the base interface:
 
 .. code-block:: python
 
-   from interfaces.continuous import Interfaces
-   from interfaces.continuous import TrainingTimeDistType
+   from diffuse_nnx.interfaces.continuous import Interfaces
+   from diffuse_nnx.interfaces.continuous import TrainingTimeDistType
    
    class CustomInterface(Interfaces):
        def __init__(self, network, train_time_dist_type='uniform'):

@@ -12,9 +12,10 @@ Import the necessary modules:
 
    import jax
    import jax.numpy as jnp
-   from networks.transformers.dit_nnx import DiT
-   from interfaces.continuous import SiTInterface
-   from samplers.samplers import HeunSampler
+   from flax import nnx
+   from diffuse_nnx.networks.transformers.dit_nnx import DiT
+   from diffuse_nnx.interfaces.continuous import SiTInterface
+   from diffuse_nnx.samplers.samplers import HeunSampler
 
 Create a simple DiT model:
 
@@ -59,14 +60,14 @@ For training, you'll need to use the main training script with configuration fil
 .. code-block:: bash
 
    # Run training with DiT configuration
-   python main.py \
-     --config=configs/dit_imagenet.py:imagenet_64-B_2 \
+   diffuse-nnx \
+     --config=src/diffuse_nnx/configs/dit_imagenet.py:imagenet_64-B_2 \
      --bucket=$GCS_BUCKET \
      --workdir=my_experiment
 
    # Run training with LightningDiT configuration
-   python main.py \
-     --config=configs/lightning_dit_imagenet.py:imagenet_64-B_2 \
+   diffuse-nnx \
+     --config=src/diffuse_nnx/configs/lightning_dit_imagenet.py:imagenet_64-B_2 \
      --bucket=$GCS_BUCKET \
      --workdir=my_lightning_experiment
 
@@ -76,7 +77,7 @@ DiffuseNNX uses configuration files to manage hyperparameters and settings. Conf
 
 .. code-block:: python
 
-   from configs.dit_imagenet import get_config
+   from diffuse_nnx.configs.dit_imagenet import get_config
 
    # Get default configuration
    config = get_config('imagenet_64-B_2')
@@ -135,8 +136,8 @@ Here's a complete example of training a DiT model:
    export WORKDIR="my_dit_experiment"
    
    # Run training with DiT configuration
-   python main.py \
-     --config=configs/dit_imagenet.py:imagenet_64-B_2 \
+   diffuse-nnx \
+     --config=src/diffuse_nnx/configs/dit_imagenet.py:imagenet_64-B_2 \
      --bucket=$GCS_BUCKET \
      --workdir=$WORKDIR \
      --config.total_steps=1000000 \

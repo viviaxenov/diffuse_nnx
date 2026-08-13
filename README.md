@@ -24,19 +24,20 @@ Despite the recent deprecation, there are some part of the codebase still depend
 
 ```
 DiffuseNNX/
-├── configs/              # Configuration files
-├── data/                 # Data loading and preprocessing
-├── eval/                 # Evaluation metrics and tools
-├── experimental/         # Experimental features
-├── interfaces/           # Core diffusion/flow matching interfaces
-├── networks/             # Core network architectures
+├── src/diffuse_nnx/
+│   ├── configs/          # Configuration files
+│   ├── data/             # Data loading and preprocessing
+│   ├── eval/             # Evaluation metrics and tools
+│   ├── experimental/     # Experimental features
+│   ├── interfaces/       # Core diffusion/flow matching interfaces
+│   ├── networks/         # Core network architectures
 │   ├── encoders/         # Pretrained vision / VAE encoders
 │   ├── decoders/         # Trained decoders (only RAE decoder at the moment)
 │   ├── transformers/     # Transformer architectures
 │   └── unets/           # U-Net architectures
-├── samplers/            # Sampling strategies
-├── trainers/            # Main training loops
-├── utils/               # Utility functions
+│   ├── samplers/         # Sampling strategies
+│   ├── trainers/         # Main training loops
+│   └── utils/            # Utility functions
 └── tests/               # Test suite
 ```
 
@@ -118,21 +119,49 @@ PY
 
 ## Installation
 
-This codebase requires `Python<=3.11` to run. We do require both PyTorch and Tensorflow, but only the CPU-only version and should incur minimal overhead.
+The package requires Python 3.11 or newer. Its core dependencies include JAX
+`>=0.11,<0.12` and Flax `>=0.12.8,<0.13`; larger training, evaluation, VAE,
+PyTorch, cloud, documentation, and test dependencies are optional extras.
 
 ```bash
 # Clone the repository
 git clone <repository-url>
 cd diffuse_nnx
 
-# Install dependencies
-pip install -r requirements.txt
-
-# Install the codebase
+# Install the core package for development
 pip install -e .
+
+# Add only the features you need, for example
+pip install -e '.[vae,eval,training]'
 ```
 
-**Note**: The codebase is mainly designed for using on Google Cloud TPU machines and haven't been extensively tested on GPUs. To use it on GPU, replace the `jax[tpu]==0.5.1` dependency in `requirements.txt` with `jax[cuda12]==0.5.1`. We greatly appreciate it if you can help validate the performances on GPU!
+Install the appropriate JAX accelerator build for your platform separately.
+Canonical imports start with `diffuse_nnx`, for example
+`from diffuse_nnx.networks.transformers.dit_nnx import DiT`.
+
+### Pretrained assets
+
+Large pretrained assets are not bundled in the wheel and are never downloaded
+implicitly. Pass local paths plus trusted SHA-256 digests before pickle files
+are loaded:
+
+```python
+from flax import nnx
+from diffuse_nnx.networks.encoders.sd_vae import StabilityVAE
+
+vae = StabilityVAE.from_pretrained(
+    "/secure/models/vae_trial1.pkl",
+    expected_sha256="<64-character trusted digest>",
+    rngs=nnx.Rngs(0, gaussian=1),
+)
+```
+
+For FID evaluation set `config.eval.inception_weights_path`. The known digest
+for the historical Inception FID pickle is
+`4e030efa5bccac3222d975f658d1884f9e00fab24f2812082884539220b90d77`;
+override `config.eval.inception_weights_sha256` only when using another trusted
+file. For configuration-driven VAE initialization, set both
+`config.encoder.pretrained_path` and `config.encoder.pretrained_sha256`.
 
 ## Quick Start
 
@@ -142,8 +171,8 @@ Before training, you need to update the `_*_data_presets` entries to where you s
 
 ```bash
 # Basic training command
-python main.py \
-    --config=configs/dit_imagenet.py \
+diffuse-nnx \
+    --config=src/diffuse_nnx/configs/dit_imagenet.py \
     --bucket=$GCS_BUCKET \
     --workdir=experiment_name
 ```
@@ -156,8 +185,9 @@ To run different training / evaluation jobs, simply update `--config` will do th
 The library includes comprehensive tests:
 
 ```bash
-# Run all tests
-python tests/runner.py
+# Install test dependencies and run focused package tests
+pip install -e '.[test,vae,eval]'
+pytest tests/package_tests tests/network_tests/encoders/sd_vae_tests.py
 ```
 
 You can also run each individual test via:

@@ -37,8 +37,8 @@ First-order deterministic sampler for ODE integration:
 
 .. code-block:: python
 
-   from samplers.samplers import EulerSampler
-   from samplers.samplers import SamplingTimeDistType
+   from diffuse_nnx.samplers.samplers import EulerSampler
+   from diffuse_nnx.samplers.samplers import SamplingTimeDistType
    
    sampler = EulerSampler(
        num_sampling_steps=50,
@@ -52,7 +52,7 @@ Second-order deterministic sampler (recommended for most cases):
 
 .. code-block:: python
 
-   from samplers.samplers import HeunSampler
+   from diffuse_nnx.samplers.samplers import HeunSampler
    
    sampler = HeunSampler(
        num_sampling_steps=32,
@@ -69,8 +69,8 @@ Stochastic sampler for SDE integration with configurable diffusion coefficients:
 
 .. code-block:: python
 
-   from samplers.samplers import EulerMaruyamaSampler
-   from samplers.samplers import DiffusionCoeffType
+   from diffuse_nnx.samplers.samplers import EulerMaruyamaSampler
+   from diffuse_nnx.samplers.samplers import DiffusionCoeffType
    
    sampler = EulerMaruyamaSampler(
        num_sampling_steps=250,
@@ -89,7 +89,7 @@ For two-time variable models like MeanFlow:
 
 .. code-block:: python
 
-   from samplers.samplers import EulerJumpSampler
+   from diffuse_nnx.samplers.samplers import EulerJumpSampler
    
    sampler = EulerJumpSampler(
        num_sampling_steps=50,
@@ -106,7 +106,7 @@ Equal time steps between t_start and t_end:
 
 .. code-block:: python
 
-   from samplers.samplers import SamplingTimeDistType
+   from diffuse_nnx.samplers.samplers import SamplingTimeDistType
    
    sampler = HeunSampler(
        num_sampling_steps=32,
@@ -178,7 +178,7 @@ You can create custom samplers by extending the base :class:`samplers.samplers.S
 
 .. code-block:: python
 
-   from samplers.samplers import Samplers, SamplingTimeDistType
+   from diffuse_nnx.samplers.samplers import Samplers, SamplingTimeDistType
    from flax import nnx
    import jax.numpy as jnp
    

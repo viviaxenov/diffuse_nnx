@@ -9,7 +9,7 @@ This directory contains the Sphinx documentation for the DiffuseNNX library.
 Make sure you have installed the documentation dependencies:
 
 ```bash
-pip install -r requirements.txt
+pip install -e '.[docs]'
 ```
 
 ### Building the Documentation

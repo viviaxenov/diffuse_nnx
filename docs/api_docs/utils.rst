@@ -6,7 +6,7 @@ The utils module contains various utility functions and helpers.
 Checkpointing
 -------------
 
-.. automodule:: utils.checkpoint
+.. automodule:: diffuse_nnx.utils.checkpoint
    :members:
    :undoc-members:
    :show-inheritance:
@@ -14,22 +14,14 @@ Checkpointing
 EMA (Exponential Moving Average)
 --------------------------------
 
-.. automodule:: utils.ema
+.. automodule:: diffuse_nnx.utils.ema
    :members: EMA
    :show-inheritance:
 
 Google Cloud Utilities
 ----------------------
 
-.. automodule:: utils.gcloud_utils
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-Sharding
---------
-
-.. automodule:: utils.sharding_utils
+.. automodule:: diffuse_nnx.utils.gcloud_utils
    :members:
    :undoc-members:
    :show-inheritance:
@@ -37,7 +29,7 @@ Sharding
 Visualization
 -------------
 
-.. automodule:: utils.visualize
+.. automodule:: diffuse_nnx.utils.visualize
    :members:
    :undoc-members:
    :show-inheritance:

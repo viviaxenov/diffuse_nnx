@@ -43,6 +43,7 @@ cloud = [
 docs = [
   "linkify-it-py>=2.0",
   "myst-parser>=2.0",
+  "nbsphinx>=0.9",
   "pydata-sphinx-theme>=0.15",
   "sphinx>=7.0",
   "sphinx-copybutton>=0.5",

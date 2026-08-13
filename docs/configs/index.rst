@@ -25,7 +25,7 @@ Main configuration for DiT training on ImageNet:
 
 .. code-block:: python
 
-   from configs.dit_imagenet import get_config
+   from diffuse_nnx.configs.dit_imagenet import get_config
    
    # Load configuration with preset
    config = get_config('imagenet_64-B_2')
@@ -44,7 +44,7 @@ Configuration for Lightning DiT with continuous time embeddings:
 
 .. code-block:: python
 
-   from configs.lightning_dit_imagenet import get_config
+   from diffuse_nnx.configs.lightning_dit_imagenet import get_config
    
    config = get_config('imagenet_64-B_2')
    
@@ -60,7 +60,7 @@ Configuration for REPA (Representation Alignment) training:
 
 .. code-block:: python
 
-   from configs.dit_imagenet_repa import get_config
+   from diffuse_nnx.configs.dit_imagenet_repa import get_config
    
    config = get_config('imagenet_64-B_2')
    
@@ -76,7 +76,7 @@ Configuration for MeanFlow training:
 
 .. code-block:: python
 
-   from configs.mf_imagenet import get_config
+   from diffuse_nnx.configs.mf_imagenet import get_config
    
    config = get_config('imagenet_64-B_2')
    
@@ -92,7 +92,7 @@ Configuration for RAE (Regularized Autoencoder) training:
 
 .. code-block:: python
 
-   from configs.rae_imagenet import get_config
+   from diffuse_nnx.configs.rae_imagenet import get_config
    
    config = get_config('imagenet_64-B_2')
    
@@ -180,7 +180,7 @@ Loading Configurations
 
 .. code-block:: python
 
-   from configs.dit_imagenet import get_config
+   from diffuse_nnx.configs.dit_imagenet import get_config
    
    # Load with preset
    config = get_config('imagenet_64-B_2')
@@ -197,8 +197,8 @@ Configurations can be overridden from the command line:
 
 .. code-block:: bash
 
-   python main.py \
-     --config=configs/dit_imagenet.py:imagenet_64-B_2 \
+   diffuse-nnx \
+     --config=src/diffuse_nnx/configs/dit_imagenet.py:imagenet_64-B_2 \
      --config.network.hidden_size=512 \
      --config.data.batch_size=32 \
      --config.learning_rate=2e-4
@@ -208,7 +208,7 @@ Creating Custom Configurations
 
 .. code-block:: python
 
-   from configs.dit_imagenet import get_config
+   from diffuse_nnx.configs.dit_imagenet import get_config
    import ml_collections
    
    def get_custom_config():

@@ -7,7 +7,7 @@ The interfaces module provides unified APIs for different diffusion and flow mat
 Continuous Interfaces
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. automodule:: interfaces.continuous
+.. automodule:: diffuse_nnx.interfaces.continuous
    :members:
    :undoc-members:
    :show-inheritance:   
@@ -16,7 +16,7 @@ Continuous Interfaces
 REPA Interfaces
 ~~~~~~~~~~~~~~~
 
-.. automodule:: interfaces.repa
+.. automodule:: diffuse_nnx.interfaces.repa
    :members:
    :undoc-members:
    :show-inheritance:

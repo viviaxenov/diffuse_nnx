@@ -27,8 +27,8 @@ The primary metric for evaluating generated image quality:
 
 .. code-block:: python
 
-   from eval.fid import compute_fid
-   from eval.utils import load_inception_model
+   from diffuse_nnx.eval.fid import compute_fid
+   from diffuse_nnx.eval.utils import load_inception_model
    
    # Load Inception model
    inception_model = load_inception_model()
@@ -50,7 +50,7 @@ Alternative quality metric based on Inception network predictions:
 
 .. code-block:: python
 
-   from eval.inception import compute_inception_score
+   from diffuse_nnx.eval.inception import compute_inception_score
    
    # Compute Inception Score
    is_score = compute_inception_score(samples, inception_model)
@@ -63,7 +63,7 @@ Generate samples for evaluation:
 
 .. code-block:: python
 
-   from eval.utils import generate_evaluation_samples
+   from diffuse_nnx.eval.utils import generate_evaluation_samples
    
    # Generate samples for evaluation
    samples = generate_evaluation_samples(
@@ -128,4 +128,3 @@ Batch Evaluation
            }
        
        return results
-

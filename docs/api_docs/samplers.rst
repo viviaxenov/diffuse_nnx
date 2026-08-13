@@ -3,7 +3,7 @@ Samplers API
 
 The samplers module provides various sampling strategies for diffusion models.
 
-.. automodule:: samplers.samplers
+.. automodule:: diffuse_nnx.samplers.samplers
    :members:
    :undoc-members:
    :show-inheritance:

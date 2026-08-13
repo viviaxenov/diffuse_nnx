@@ -28,8 +28,8 @@ The main trainer for DiT models on ImageNet:
 
 .. code-block:: python
 
-   from trainers.dit_imagenet import DiTTrainer
-   from configs.dit_imagenet import get_config
+   from diffuse_nnx.trainers.dit_imagenet import DiTTrainer
+   from diffuse_nnx.configs.dit_imagenet import get_config
    
    # Load configuration
    config = get_config()
@@ -56,7 +56,7 @@ Trainers use configuration files to manage hyperparameters:
 
 .. code-block:: python
 
-   from configs.dit_imagenet import get_config
+   from diffuse_nnx.configs.dit_imagenet import get_config
    
    config = get_config()
    

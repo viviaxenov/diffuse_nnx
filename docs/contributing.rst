@@ -25,7 +25,7 @@ Getting Started
 
    .. code-block:: bash
 
-      pip install -r requirements.txt
+      pip install -e '.[test]'
       pip install -e .
 
 5. **Install development dependencies**:
@@ -90,8 +90,8 @@ Formatting
    import flax
    
    # Local imports
-   from interfaces.continuous import SiT
-   from samplers.samplers import HeunSampler
+   from diffuse_nnx.interfaces.continuous import SiT
+   from diffuse_nnx.samplers.samplers import HeunSampler
 
 Naming Conventions
 ~~~~~~~~~~~~~~~~~~
@@ -145,7 +145,7 @@ Test Structure
 
    import pytest
    import jax.numpy as jnp
-   from interfaces.continuous import SiT
+   from diffuse_nnx.interfaces.continuous import SiT
    
    class TestSiT:
        @pytest.fixture
