@@ -99,11 +99,16 @@ def main(argv):
     trainer.train_and_evaluate(FLAGS.config, workdir)
 
 
-if __name__ == '__main__':
-    # jax.distributed.initialize()  # <-- required for orbax.checkpoint_manager (for some reason)
+def run():
+    """Console-script entry point."""
 
+    # jax.distributed.initialize()  # <-- required for orbax.checkpoint_manager (for some reason)
     if not (jax.process_index() == 0):  # not first process
         logging.set_verbosity(logging.ERROR)  # disable info/warning
     logging_utils.set_time_logging(logging)
     flags.mark_flags_as_required(['config', 'workdir'])
     app.run(main)
+
+
+if __name__ == '__main__':
+    run()

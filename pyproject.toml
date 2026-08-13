@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diffuse-nnx"
+version = "0.2.0.dev0"
+description = "Diffusion and flow-matching models built with JAX and Flax NNX"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+authors = [{name = "Willis Ma"}]
+dependencies = [
+  "jax>=0.11,<0.12",
+  "flax>=0.12.8,<0.13",
+  "numpy>=1.26",
+  "ml-collections>=1.0",
+  "einops>=0.8",
+]
+
+[project.optional-dependencies]
+vae = ["transformers>=4.42"]
+eval = ["absl-py>=2.1", "requests>=2.32", "scipy>=1.13", "tqdm>=4.67"]
+training = [
+  "clu>=0.0.12",
+  "optax>=0.2.6",
+  "orbax-checkpoint>=0.11.31",
+  "termcolor>=2.5",
+  "wandb>=0.19",
+]
+torch = [
+  "pillow>=10",
+  "timm>=1.0",
+  "torch>=2.5",
+  "torchvision>=0.20",
+  "webdataset>=0.2.100",
+]
+cloud = [
+  "google-api-core>=2.24",
+  "google-cloud-core>=2.4",
+  "google-cloud-storage>=2.18",
+]
+docs = [
+  "linkify-it-py>=2.0",
+  "myst-parser>=2.0",
+  "pydata-sphinx-theme>=0.15",
+  "sphinx>=7.0",
+  "sphinx-copybutton>=0.5",
+  "sphinx-design>=0.5",
+]
+test = ["build>=1.2", "pytest>=8.3", "twine>=6.0"]
+
+[project.scripts]
+diffuse-nnx = "diffuse_nnx.main:run"
+
+[project.urls]
+Repository = "https://github.com/viviaxenov/diffuse_nnx"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"diffuse_nnx.data" = ["val_labels.txt"]
+"diffuse_nnx.networks.encoders" = ["config.json", "pos_embed_base.npy", "stats/**/*.pt"]
+
+[tool.setuptools.exclude-package-data]
+"diffuse_nnx.eval" = ["inception_v3_weights_fid.pickle"]
